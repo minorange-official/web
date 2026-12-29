@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>咨询定价 · Minorange 瞑绒工坊</title>
+<meta name="description" content="在线填写定制咨询表单：兽装、动态壁纸、Live2D 皮套，一站提交，逐项报价。">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><circle cx='50' cy='50' r='45' fill='%23FF7645'/></svg>">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body data-page="quote" data-nav="light">
+
+<div class="preloader" id="preloader">
+  <div class="pl-frame"><i></i><i></i><i></i><i></i></div>
+  <div class="pl-center">
+    <p class="pl-code">MINORANGE · SOUL FOUNDRY · LOADING</p>
+    <div class="pl-orb"></div>
+    <p class="pl-count"><span id="pl-count">0</span><i>%</i></p>
+    <p class="pl-name">Minorange 瞑绒工坊</p>
+    <p class="pl-sub">PURE VISION · SOUL CREATION</p>
+  </div>
+  <div class="pl-sweep" aria-hidden="true"></div>
+  <div class="pl-bar"><span></span></div>
+</div>
+<div class="page-curtain" id="page-curtain"><span class="bar b1"></span><span class="bar b2"></span><span class="bar b3"></span><p class="cur-label">MINORANGE</p></div>
+<div class="scroll-progress" id="scroll-progress"></div>
+
+<header class="nav">
+  <div class="nav-inner">
+    <a class="brand" href="index.html">
+      <span class="dot"></span>
+      <span>Minorange 瞑绒工坊</span>
+      <small>MINORANGE</small>
+    </a>
+    <button class="nav-burger" aria-label="menu"><span></span><span></span><span></span></button>
+    <nav class="nav-links">
+      <a href="index.html" data-zh="首页" data-en="Home">首页</a>
+      <a href="series.html" data-zh="三大系列" data-en="Series">三大系列</a>
+      <a href="works.html" data-zh="作品展示" data-en="Works">作品展示</a>
+      <a href="process.html" data-zh="制作流程" data-en="Process">制作流程</a>
+      <a href="about.html" data-zh="关于我们" data-en="About">关于我们</a>
+      <a href="quote.html" class="nav-cta active" data-zh="咨询定价" data-en="Get a Quote">咨询定价</a>
+      <button class="lang-btn">EN</button>
+      <button class="nav-top" aria-label="回到顶部 Back to top" title="回到顶部 Back to top">
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+    </nav>
+  </div>
+</header>
+
+<main id="page">
+
+<section class="page-hero">
+  <div class="wrap stagger">
+    <p class="kicker" data-zh="COMMISSION INQUIRY" data-en="COMMISSION INQUIRY">COMMISSION INQUIRY</p>
+    <h1 class="display" style="font-size:clamp(34px,4.6vw,56px)" data-zh="咨询定价" data-en="Get a Quote">咨询定价</h1>
+    <p class="lede" data-zh="选择业务类型，填写你的角色与需求。提交后我们会逐项核算，给出没有隐形费用的正式报价。" data-en="Pick a service, describe your character. We price every item honestly — no hidden fees.">选择业务类型，填写你的角色与需求。提交后我们会逐项核算，给出没有隐形费用的正式报价。</p>
+  </div>
+</section>
+
+<section class="block tight">
+  <div class="wrap">
+    <div class="form-shell">
+      <!-- ===== 表单 ===== -->
+      <form class="form-card glass reveal" id="quote-form" data-biz="fursuit">
+        <span class="biz-bar" aria-hidden="true"></span>
+        <span class="biz-wipe" aria-hidden="true"></span>
+        <div class="biz-tabs">
+          <button type="button" class="biz-tab active" data-biz="fursuit" data-zh="🐾 兽装定制" data-en="🐾 Fursuit" data-head-zh="从一张设定图，到可以拥抱的现实" data-head-en="From a reference sheet to a hug">🐾 兽装定制</button>
+          <button type="button" class="biz-tab" data-biz="wallpaper" data-zh="🖥 动态壁纸" data-en="🖥 Wallpaper" data-head-zh="让你的立绘在屏幕上呼吸" data-head-en="Let your artwork breathe on screen">🖥 动态壁纸</button>
+          <button type="button" class="biz-tab" data-biz="live2d" data-zh="🎭 Live2D 皮套" data-en="🎭 Live2D" data-head-zh="让角色在镜头前活起来" data-head-en="Bring them alive on camera">🎭 Live2D 皮套</button>
+        </div>
+        <p class="biz-headline"><span id="biz-headline" data-zh="从一张设定图，到可以拥抱的现实" data-en="From a reference sheet to a hug">从一张设定图，到可以拥抱的现实</span></p>
+
+        <div class="field">
+          <label data-zh="角色名称 / 称呼" data-en="Character Name">角色名称 / 称呼<em>*</em></label>
+          <input required type="text" name="charname" placeholder="例：小橘 / Tang" data-zh-ph="例：小橘 / Tang" data-en-ph="e.g. Tang / Xiaoju">
+        </div>
+
+        <!-- 兽装专属 -->
+        <div data-biz-only="fursuit">
+          <div class="field-row">
+            <div class="field">
+              <label data-zh="意向系列" data-en="Preferred Series">意向系列</label>
+              <select name="series">
+                <option value="undecided" data-zh="还不确定，想先聊聊" data-en="Not sure yet">还不确定，想先聊聊</option>
+                <option value="pure" data-zh="纯粹系列 · 安心（精准还原）" data-en="Pure Axis · Faithful">纯粹系列 · 安心（精准还原）</option>
+                <option value="forge" data-zh="铸魂系列 · 惊喜（突破创想）" data-en="Soul Foundry · Wonder">铸魂系列 · 惊喜（突破创想）</option>
+                <option value="voxel" data-zh="体素系列 · 惊叹（3D 打印）" data-en="Voxel · Awe (3D print)">体素系列 · 惊叹（3D 打印）</option>
+              </select>
+            </div>
+            <div class="field">
+              <label data-zh="覆盖范围" data-en="Coverage">覆盖范围</label>
+              <select name="coverage">
+                <option value="full" data-zh="全装（含手脚）" data-en="Full suit">全装（含手脚）</option>
+                <option value="partial" data-zh="半装（兽头 + 手足）" data-en="Partial (head + paws)">半装（兽头 + 手足）</option>
+                <option value="head" data-zh="仅兽头" data-en="Head only">仅兽头</option>
+              </select>
+            </div>
+          </div>
+          <div class="field-row">
+            <div class="field">
+              <label data-zh="佩戴者身高（cm）" data-en="Wearer Height (cm)">佩戴者身高（cm）</label>
+              <input type="number" name="height" min="120" max="220" placeholder="165">
+            </div>
+            <div class="field">
+              <label data-zh="使用场景" data-en="Usage">使用场景</label>
+              <select name="usage">
+                <option value="con" data-zh="展会见面" data-en="Conventions">展会见面</option>
+                <option value="photo" data-zh="拍摄 / 短片" data-en="Photoshoots / video">拍摄 / 短片</option>
+                <option value="parade" data-zh="游场马拉松（高强度）" data-en="Marathons (high intensity)">游场马拉松（高强度）</option>
+                <option value="home" data-zh="居家收藏展示" data-en="Home display">居家收藏展示</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <!-- 壁纸专属 -->
+        <div data-biz-only="wallpaper" style="display:none">
+          <div class="field-row">
+            <div class="field">
+              <label data-zh="目标平台" data-en="Platform">目标平台</label>
+              <select name="platform">
+                <option value="win" data-zh="Windows（Wallpaper Engine 等）" data-en="Windows (Wallpaper Engine etc.)">Windows（Wallpaper Engine 等）</option>
+                <option value="mac" data-zh="macOS" data-en="macOS">macOS</option>
+                <option value="mobile" data-zh="手机端（iOS / Android）" data-en="Mobile (iOS / Android)">手机端（iOS / Android）</option>
+                <option value="multi" data-zh="多端都要" data-en="Multiple platforms">多端都要</option>
+              </select>
+            </div>
+            <div class="field">
+              <label data-zh="素材情况" data-en="Source Art">素材情况</label>
+              <select name="art">
+                <option value="layered" data-zh="有分层源文件（PSD 等）" data-en="Layered source available">有分层源文件（PSD 等）</option>
+                <option value="flat" data-zh="只有成品图" data-en="Flat image only">只有成品图</option>
+                <option value="need" data-zh="还没有图，想约绘制+动效" data-en="No art yet — need creation">还没有图，想约绘制+动效</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <!-- Live2D 专属 -->
+        <div data-biz-only="live2d" style="display:none">
+          <div class="field-row">
+            <div class="field">
+              <label data-zh="立绘情况" data-en="Artwork Status">立绘情况</label>
+              <select name="psd">
+                <option value="layered" data-zh="已有分层 PSD，可直接绑定" data-en="Layered PSD ready">已有分层 PSD，可直接绑定</option>
+                <option value="flat" data-zh="只有成图，需要补拆分" data-en="Flat art — needs splitting">只有成图，需要补拆分</option>
+                <option value="need" data-zh="还没有立绘，想约绘制+绑定" data-en="No art yet — need both">还没有立绘，想约绘制+绑定</option>
+              </select>
+            </div>
+            <div class="field">
+              <label data-zh="用途" data-en="Purpose">用途</label>
+              <select name="purpose">
+                <option value="stream" data-zh="直播（VTuber）" data-en="Streaming (VTuber)">直播（VTuber）</option>
+                <option value="video" data-zh="视频 / 短片演出" data-en="Video production">视频 / 短片演出</option>
+                <option value="desktop" data-zh="桌面伴侣 / 互动展示" data-en="Desktop companion">桌面伴侣 / 互动展示</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <!-- 通用字段 -->
+        <div class="field-row">
+          <div class="field">
+            <label data-zh="你的称呼" data-en="Your Name">你的称呼<em>*</em></label>
+            <input required type="text" name="nickname" placeholder="例：阿橙 / Orange Fan">
+          </div>
+          <div class="field">
+            <label data-zh="联系方式（QQ / 微信 / 邮箱）" data-en="Contact (QQ / WeChat / Email)">联系方式（QQ / 微信 / 邮箱）<em>*</em></label>
+            <input required type="text" name="contact" placeholder="方便我们回复报价">
+          </div>
+        </div>
+
+        <div class="field-row">
+          <div class="field">
+            <label data-zh="预算区间" data-en="Budget Range">预算区间</label>
+            <select name="budget">
+              <option value="a" data-zh="先看看报价再定" data-en="See quote first">先看看报价再定</option>
+              <option value="b" data-zh="3,000 元以内" data-en="Under ¥3,000">3,000 元以内</option>
+              <option value="c" data-zh="3,000 – 8,000 元" data-en="¥3,000 – 8,000">3,000 – 8,000 元</option>
+              <option value="d" data-zh="8,000 – 20,000 元" data-en="¥8,000 – 20,000">8,000 – 20,000 元</option>
+              <option value="e" data-zh="20,000 元以上 / 不设上限" data-en="¥20,000+">20,000 元以上 / 不设上限</option>
+            </select>
+          </div>
+          <div class="field">
+            <label data-zh="期望交付时间" data-en="Target Delivery">期望交付时间</label>
+            <input type="text" name="deadline" placeholder="例：2026 年 5 月某展会前">
+          </div>
+        </div>
+
+        <div class="field">
+          <label data-zh="设定参考图链接（画加 / 微博 / 云盘等）" data-en="Design Reference Links">设定参考图链接（画加 / 微博 / 云盘等）</label>
+          <input type="text" name="refs" placeholder="https://...">
+        </div>
+
+        <div class="field">
+          <label data-zh="想对角色说的话" data-en="Tell Us About Your Character">想对角色说的话<em>*</em></label>
+          <textarea required name="message" placeholder="物种、风格、配色、性格、必做的细节、绝对不要的元素……越具体，报价越准。" data-zh-ph="物种、风格、配色、性格、必做的细节、绝对不要的元素……越具体，报价越准。" data-en-ph="Species, style, colors, personality, must-have details, absolute no-gos... the more specific, the sharper the quote."></textarea>
+          <p class="hint" data-zh="提交后为预览模拟，正式排期以工作室回复为准。" data-en="This is a preview submission; the studio will confirm via your contact.">提交后为预览模拟，正式排期以工作室回复为准。</p>
+        </div>
+
+        <button type="submit" class="btn btn-primary" style="width:100%;justify-content:center" data-zh="提交咨询单 🍊" data-en="Submit Inquiry 🍊">提交咨询单 🍊</button>
+      </form>
+
+      <!-- ===== 侧栏说明 ===== -->
+      <aside class="side-note glass reveal d1">
+        <h4 data-zh="提交前，先看这里" data-en="Before You Submit">提交前，先看这里</h4>
+        <ul>
+          <li><b data-zh="报价方式" data-en="Pricing">报价方式</b><br><span data-zh="按款式与工艺逐项核算，收到表单后 1–3 天内回复正式报价单。" data-en="Itemized by style & craft. A formal quote arrives within 1–3 days.">按款式与工艺逐项核算，收到表单后 1–3 天内回复正式报价单。</span></li>
+          <li><b data-zh="付款方式" data-en="Payment">付款方式</b><br><span data-zh="定金开工 → 中期节点款 → 尾款发货，三段式，节点透明。" data-en="Deposit → milestone → balance before shipping. Transparent stages.">定金开工 → 中期节点款 → 尾款发货，三段式，节点透明。</span></li>
+          <li><b data-zh="档期" data-en="Schedule">档期</b><br><span data-zh="展会旺季档期紧张，建议提前 2–3 个月咨询。" data-en="Convention season fills fast — 2–3 months ahead is ideal.">展会旺季档期紧张，建议提前 2–3 个月咨询。</span></li>
+          <li><b data-zh="未成年须知" data-en="Minors">未成年须知</b><br><span data-zh="未满 18 岁请在监护人知情并同意后再提交。" data-en="Under 18? Please submit with a guardian's knowledge and consent.">未满 18 岁请在监护人知情并同意后再提交。</span></li>
+        </ul>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 提交成功弹层（覆盖全屏） ===== -->
+<div class="success-mask" id="success-mask">
+  <div class="success-box">
+    <div class="mark">✓</div>
+    <h3 data-zh="咨询单已记下！" data-en="Inquiry Received!">咨询单已记下！</h3>
+    <p><span data-zh="业务类型：" data-en="Service: ">业务类型：</span><b id="success-biz" style="color:var(--ember-a)">兽装定制</b></p>
+    <p data-zh="这是网站预览演示。正式提交请通过以下方式联系工作室，附上你刚填写的内容即可快速获得报价：" data-en="This is a site preview. To make it official, contact the studio through any channel below with your form content for a fast quote:">这是网站预览演示。正式提交请通过以下方式联系工作室，附上你刚填写的内容即可快速获得报价：</p>
+    <div class="channels">
+      <span data-zh="微信：待填写" data-en="WeChat: TBA">微信：待填写</span>
+      <span data-zh="QQ：待填写" data-en="QQ: TBA">QQ: TBA</span>
+      <span data-zh="邮箱：待填写" data-en="Email: TBA">邮箱：待填写</span>
+    </div>
+    <div style="margin-top:30px">
+      <button class="btn btn-ghost success-close" data-zh="返回继续浏览" data-en="Back to Browsing">返回继续浏览</button>
+    </div>
+  </div>
+</div>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <p class="footer-brand">Minorange 瞑绒工坊<small>Pure Vision · Soul Creation</small></p>
+        <p style="margin-top:18px;max-width:280px" data-zh="兽装制作 / 动态壁纸 / Live2D 皮套定制" data-en="Fursuit · Animated Wallpaper · Live2D Rigging">兽装制作 / 动态壁纸 / Live2D 皮套定制</p>
+      </div>
+      <div>
+        <h5 data-zh="导览" data-en="Explore">导览</h5>
+        <a href="series.html" data-zh="三大系列" data-en="Series">三大系列</a>
+        <a href="works.html" data-zh="作品展示" data-en="Works">作品展示</a>
+        <a href="process.html" data-zh="制作流程" data-en="Process">制作流程</a>
+      </div>
+      <div>
+        <h5 data-zh="服务" data-en="Services">服务</h5>
+        <a href="quote.html" data-zh="兽装定制" data-en="Fursuit Commission">兽装定制</a>
+        <a href="quote.html" data-zh="动态壁纸" data-en="Animated Wallpaper">动态壁纸</a>
+        <a href="quote.html" data-zh="Live2D 皮套" data-en="Live2D Model">Live2D 皮套</a>
+      </div>
+      <div>
+        <h5 data-zh="联系我们" data-en="Contact">联系我们</h5>
+        <a href="quote.html" data-zh="在线咨询表单" data-en="Online Quote Form">在线咨询表单</a>
+        <a href="about.html" data-zh="常见问题 FAQ" data-en="FAQ">常见问题 FAQ</a>
+        <p style="margin-top:10px;font-size:12.5px" data-zh="微信 / QQ / 邮箱：待工作室填写" data-en="WeChat / QQ / Email: to be filled">微信 / QQ / 邮箱：待工作室填写</p>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Minorange 瞑绒工坊</span>
+      <span data-zh="所见即所铸 · 柑橘与汽水味的工坊" data-en="Crafted with tangerine & soda">所见即所铸 · 柑橘与汽水味的工坊</span>
+    </div>
+  </div>
+</footer>
+
+<div class="music-tip" data-zh="点一下，听听我们的工坊主题曲 ♪" data-en="Tap for the studio theme ♪">点一下，听听我们的工坊主题曲 ♪</div>
+<button class="music-btn" data-src="assets/music.m4a" aria-label="play theme music"><span class="icon">▶</span><span class="ring"></span></button>
+
+<script src="assets/app.js"></script>
+</body>
+</html>
