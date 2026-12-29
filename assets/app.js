@@ -368,7 +368,7 @@
     var icon = musicBtn.querySelector(".icon");
     var audio = new Audio(musicBtn.getAttribute("data-src") || "assets/music.m4a");
     audio.loop = true;
-    var TARGET = 0.62;
+    var TARGET = 0.30;
     var playing = false;
     var fadeTimer = null;
 
@@ -376,12 +376,12 @@
     var MUSIC_KEY = "minorange-music";
     var savedMusic = null;
     var resumeTime = 0;
-    var wantResume = false;
+    var shouldAutoplay = true;
     try {
       savedMusic = JSON.parse(localStorage.getItem(MUSIC_KEY) || "null");
       if (savedMusic && typeof savedMusic.t === "number" && savedMusic.t > 0) {
         resumeTime = savedMusic.t;
-        wantResume = !!savedMusic.on;
+        shouldAutoplay = !!savedMusic.on;
       }
     } catch (err) {}
     function saveMusicState() {
@@ -441,8 +441,8 @@
       }).catch(function () { /* 等待首次用户交互 */ });
       return false;
     }
-    /* 上一页音乐在播 → 自动续播；上一页手动暂停过 → 等用户手势，且从记忆位置继续 */
-    if (wantResume) setTimeout(startMusic, 400);
+    /* 首次访问尝试播放；有播放进度时，按上次保存的播放状态决定是否续播。 */
+    if (shouldAutoplay) setTimeout(startMusic, 400);
     var musicKick = function () {
       if (playing) {
         document.removeEventListener("pointerdown", musicKick);
