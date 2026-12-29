@@ -1546,7 +1546,16 @@ body[data-series="voxel"] .dark-section { background: radial-gradient(800px 460p
 /* ---------- 首页标题轮播 ---------- */
 .char.out { animation: charOut .42s var(--ease-snap) forwards !important; }
 @keyframes charOut { to { transform: translateY(-115%); opacity: 0; } }
+.grad-text.rotator {
+  background-image: linear-gradient(105deg, var(--acc1), var(--acc-soft), var(--acc2));
+  background-size: 130% 100%;
+}
 .rotator { cursor: default; }
+.grad-text.rotator .char { position: relative; top: 1.12em; transform: none; }
+.grad-text.rotator .char.go { animation-name: rotatorCharUp; }
+.grad-text.rotator .char.out { animation-name: rotatorCharOut !important; }
+@keyframes rotatorCharUp { to { top: 0; } }
+@keyframes rotatorCharOut { to { top: -1.15em; opacity: 0; } }
 
 /* ---------- 柑橘切片装饰 ---------- */
 .citrus-slice {
@@ -2345,6 +2354,21 @@ body[data-series="voxel"] { --acc-soft: #B49BFF; }
 
 /* —— 6. 移动端菜单：底部上滑抽屉（menubox 大圆角 + 方格纸）—— */
 @media (max-width: 960px) {
+  /* 抽屉使用视口定位，避免被顶部导航栏的 will-change 限制。 */
+  .nav { will-change: auto; }
+  .nav.menu-open { z-index: 160; }
+  .nav .nav-inner { gap: 12px; }
+  .nav .brand { min-width: 0; }
+  .nav .brand small { display: none; }
+  .nav .brand span:nth-child(2) { overflow: hidden; text-overflow: ellipsis; }
+  .nav-burger {
+    flex: none;
+    width: 44px;
+    height: 44px;
+    align-items: center;
+    justify-content: center;
+    color: var(--ink);
+  }
   .nav-links {
     display: flex;
     position: fixed;
@@ -2353,7 +2377,9 @@ body[data-series="voxel"] { --acc-soft: #B49BFF; }
     flex-direction: column;
     align-items: stretch;
     max-height: 76vh;
+    max-height: min(76dvh, calc(100dvh - var(--nav-h)));
     overflow: auto;
+    overscroll-behavior: contain;
     border-radius: 30px 30px 0 0;
     background-color: #FFFFFF;
     background-image:
@@ -2364,6 +2390,7 @@ body[data-series="voxel"] { --acc-soft: #B49BFF; }
     padding: 10px 6vw calc(24px + env(safe-area-inset-bottom));
     transform: translateY(103%);
     visibility: hidden;
+    pointer-events: none;
     transition: transform .55s var(--ease-out), visibility 0s .55s;
   }
   .nav-links::before {
@@ -2379,6 +2406,7 @@ body[data-series="voxel"] { --acc-soft: #B49BFF; }
     top: auto; left: 0; right: 0; bottom: 0;
     transform: none;
     visibility: visible;
+    pointer-events: auto;
     width: auto;
     border: none;
     border-radius: 30px 30px 0 0;

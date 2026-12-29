@@ -44,8 +44,8 @@
       '<span>Minorange 瞑绒工坊</span>' +
       '<small>MINORANGE</small>' +
     '</a>' +
-    '<button class="nav-burger" aria-label="menu"><span></span><span></span><span></span></button>' +
-    '<nav class="nav-links">' +
+    '<button type="button" class="nav-burger" aria-label="菜单 / Menu" aria-expanded="false" aria-controls="site-nav-links"><span></span><span></span><span></span></button>' +
+    '<nav class="nav-links" id="site-nav-links">' +
       '<a href="index.html" data-zh="首页" data-en="Home">首页</a>' +
       '<a href="series.html" data-zh="三大系列" data-en="Series">三大系列</a>' +
       '<a href="works.html" data-zh="作品展示" data-en="Works">作品展示</a>' +
@@ -229,8 +229,27 @@
   /* ---------- 8. 移动端菜单 / 语言按钮 ---------- */
   var burger = document.querySelector(".nav-burger");
   var links = document.querySelector(".nav-links");
+  function setMobileMenu(open) {
+    if (!burger || !links) return;
+    links.classList.toggle("open", open);
+    shell.nav.classList.toggle("menu-open", open);
+    burger.setAttribute("aria-expanded", String(open));
+  }
   if (burger && links) {
-    burger.addEventListener("click", function () { links.classList.toggle("open"); });
+    burger.addEventListener("click", function () {
+      setMobileMenu(!links.classList.contains("open"));
+    });
+    document.addEventListener("click", function (e) {
+      if (!burger.contains(e.target) && !links.contains(e.target)) setMobileMenu(false);
+    });
+    document.addEventListener("keydown", function (e) {
+      if (e.key !== "Escape" || !links.classList.contains("open")) return;
+      setMobileMenu(false);
+      burger.focus();
+    });
+    window.matchMedia("(max-width: 960px)").addEventListener("change", function () {
+      setMobileMenu(false);
+    });
   }
   document.addEventListener("click", function (e) {
     var lb = e.target.closest(".lang-btn");
@@ -368,20 +387,55 @@
     var icon = musicBtn.querySelector(".icon");
     var audio = new Audio(musicBtn.getAttribute("data-src") || "assets/music.m4a");
     audio.loop = true;
-    var TARGET = 0.30;
+    var TARGET = 0.05;
     var playing = false;
     var fadeTimer = null;
+    var musicContext = null;
+    var musicGain = null;
+    var volumeChecked = false;
+
+    function prepareMusicVolume() {
+      if (volumeChecked) return;
+      volumeChecked = true;
+      var AudioContext = window.AudioContext || window.webkitAudioContext;
+      if (!AudioContext || location.protocol === "file:") return;
+
+      // iOS 可能忽略媒体元素的音量设置，改用 Web Audio 增益。
+      var isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent) ||
+        (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+      audio.volume = 0;
+      if (!isIOS && audio.volume === 0) return;
+
+      var context;
+      try {
+        context = new AudioContext();
+        var gain = context.createGain();
+        gain.gain.value = 0;
+        gain.connect(context.destination);
+        audio.volume = 1;
+        context.createMediaElementSource(audio).connect(gain);
+        musicContext = context;
+        musicGain = gain;
+      } catch (err) {
+        if (context) context.close().catch(function () {});
+      }
+    }
+
+    function setMusicVolume(volume) {
+      if (musicGain) musicGain.gain.value = volume;
+      else audio.volume = volume;
+    }
 
     /* —— 跨页音乐记忆：离线（file://）整页跳转时也能接上上一页的进度 —— */
     var MUSIC_KEY = "minorange-music";
     var savedMusic = null;
     var resumeTime = 0;
-    var shouldAutoplay = true;
+    var wantResume = false;
     try {
       savedMusic = JSON.parse(localStorage.getItem(MUSIC_KEY) || "null");
       if (savedMusic && typeof savedMusic.t === "number" && savedMusic.t > 0) {
         resumeTime = savedMusic.t;
-        shouldAutoplay = !!savedMusic.on;
+        wantResume = !!savedMusic.on;
       }
     } catch (err) {}
     function saveMusicState() {
@@ -403,13 +457,13 @@
 
     function fadeTo(target, ms, done) {
       clearInterval(fadeTimer);
-      var from = audio.volume;
+      var from = musicGain ? musicGain.gain.value : audio.volume;
       var steps = Math.max(8, Math.round(ms / 40));
       var i = 0;
       fadeTimer = setInterval(function () {
         i++;
         var t = i / steps;
-        audio.volume = Math.min(1, Math.max(0, from + (target - from) * t));
+        setMusicVolume(Math.min(1, Math.max(0, from + (target - from) * t)));
         if (i >= steps) {
           clearInterval(fadeTimer);
           if (done) done();
@@ -424,39 +478,43 @@
       }
     }, 3400);
 
-    /* 初次加载即开始播放；被浏览器自动播放策略拦截时，首次交互立即续播 */
+    /* 启动播放；被浏览器拦截时等待用户交互重试。 */
     function startMusic() {
-      if (playing) return true;
+      if (playing) {
+        if (musicContext && musicContext.state !== "running") musicContext.resume().catch(function () {});
+        return;
+      }
+      prepareMusicVolume();
       if (resumeTime > 0) {
         try { audio.currentTime = resumeTime; } catch (err) {}
         resumeTime = 0;
       }
-      audio.volume = 0;
-      audio.play().then(function () {
+      clearInterval(fadeTimer);
+      setMusicVolume(0);
+      var ready = musicContext && musicContext.state !== "running" ? musicContext.resume() : Promise.resolve();
+      Promise.all([audio.play(), ready]).then(function () {
+        if (playing) return;
         playing = true;
         musicBtn.classList.add("playing");
         if (icon) icon.textContent = "♪";
         if (tip) tip.classList.remove("show");
         fadeTo(TARGET, 1800);
       }).catch(function () { /* 等待首次用户交互 */ });
-      return false;
     }
-    /* 首次访问尝试播放；有播放进度时，按上次保存的播放状态决定是否续播。 */
-    if (shouldAutoplay) setTimeout(startMusic, 400);
-    var musicKick = function () {
-      if (playing) {
-        document.removeEventListener("pointerdown", musicKick);
-        document.removeEventListener("keydown", musicKick);
-        window.removeEventListener("wheel", musicKick);
-        window.removeEventListener("touchstart", musicKick);
+    /* 上次仍在播放且有播放进度时，尝试从保存的位置续播。 */
+    if (wantResume) setTimeout(startMusic, 400);
+    var musicEvents = ["pointerdown", "click", "keydown", "wheel", "touchend"];
+    function musicKick(e) {
+      if (musicBtn.contains(e.target)) return;
+      if (playing && (!musicContext || musicContext.state === "running")) {
+        musicEvents.forEach(function (type) { document.removeEventListener(type, musicKick); });
         return;
       }
       startMusic();
-    };
-    document.addEventListener("pointerdown", musicKick);
-    document.addEventListener("keydown", musicKick);
-    window.addEventListener("wheel", musicKick, { passive: true });
-    window.addEventListener("touchstart", musicKick, { passive: true });
+    }
+    musicEvents.forEach(function (type) {
+      document.addEventListener(type, musicKick, { passive: true });
+    });
 
     musicBtn.addEventListener("click", function (e) {
       e.stopPropagation();
@@ -482,7 +540,7 @@
       } else {
         fadeTo(0, 800, function () {
           audio.pause();
-          audio.volume = 0;
+          setMusicVolume(0);
         });
         playing = false;
         musicBtn.classList.remove("playing");
@@ -533,7 +591,7 @@
   if (shell.nav) {
     shell.nav.addEventListener("click", function (e) {
       if (!shell.nav.classList.contains("pill")) return;
-      if (e.target.closest("a, button")) return;
+      if (e.target.closest("a, button") || shell.nav.classList.contains("menu-open")) return;
       smoothTop();
     });
   }
@@ -542,6 +600,10 @@
   if (navTopBtn) {
     navTopBtn.addEventListener("click", function (e) {
       e.preventDefault();
+      if (links && links.classList.contains("open")) {
+        setMobileMenu(false);
+        burger.focus();
+      }
       smoothTop();
     });
   }
@@ -975,7 +1037,7 @@
   }
   function go(url, push) {
     if (busy) return;
-    if (links) links.classList.remove("open");
+    setMobileMenu(false);
     /* file:// 离线打开时浏览器禁止 fetch/pushState：直接整页跳转 */
     if (location.protocol === "file:") { location.href = url; return; }
     if (url === currentPageName()) { window.scrollTo({ top: 0, behavior: "smooth" }); return; }
